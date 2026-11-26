@@ -1,0 +1,145 @@
+Plan (obligatorio, en orden): ['A0', 'A1', 'G2', 'G1', 'G5', 'G3']
+Tiempo estimado total en T4: ~215 min
+
+==============================================================================
+[A0] ResNet18 DESDE CERO (control TL) | 160x480 | resnet18 | lstm 256x2 | ep=25 | batch=16 | lr=0.0003/3e-05 | init=AZAR:all | ~40 min
+==============================================================================
+  ep 01/25 | loss 3.4738 | val_char 0.0320 | val_seq 0.0000 | 96.1s  *
+  ep 02/25 | loss 3.4645 | val_char 0.0332 | val_seq 0.0000 | 92.6s
+  ep 03/25 | loss 3.4252 | val_char 0.0610 | val_seq 0.0000 | 91.9s
+  ep 04/25 | loss 2.7714 | val_char 0.1713 | val_seq 0.0000 | 91.1s
+  ep 05/25 | loss 2.1294 | val_char 0.4248 | val_seq 0.0036 | 92.1s  *
+  ep 06/25 | loss 1.6258 | val_char 0.6082 | val_seq 0.0344 | 95.4s  *
+  ep 07/25 | loss 1.2495 | val_char 0.7554 | val_seq 0.1703 | 93.0s  *
+  ep 08/25 | loss 0.9150 | val_char 0.8454 | val_seq 0.3451 | 92.7s  *
+  ep 09/25 | loss 0.7263 | val_char 0.8893 | val_seq 0.4891 | 92.2s  *
+  ep 10/25 | loss 0.6070 | val_char 0.9108 | val_seq 0.5625 | 90.8s  *
+  ep 11/25 | loss 0.5318 | val_char 0.8982 | val_seq 0.5226 | 92.1s
+  ep 12/25 | loss 0.4700 | val_char 0.9296 | val_seq 0.6449 | 92.6s  *
+  ep 13/25 | loss 0.4405 | val_char 0.9355 | val_seq 0.6793 | 90.7s  *
+  ep 14/25 | loss 0.4049 | val_char 0.9389 | val_seq 0.6875 | 91.9s  *
+  ep 15/25 | loss 0.3794 | val_char 0.9396 | val_seq 0.6957 | 91.3s  *
+  ep 16/25 | loss 0.3552 | val_char 0.9476 | val_seq 0.7337 | 93.4s  *
+  ep 17/25 | loss 0.3423 | val_char 0.9518 | val_seq 0.7491 | 93.3s  *
+  ep 18/25 | loss 0.3246 | val_char 0.9534 | val_seq 0.7536 | 93.4s  *
+  ep 19/25 | loss 0.3081 | val_char 0.9529 | val_seq 0.7582 | 91.2s  *
+  ep 20/25 | loss 0.2997 | val_char 0.9530 | val_seq 0.7545 | 91.5s
+  ep 21/25 | loss 0.2922 | val_char 0.9538 | val_seq 0.7600 | 89.0s  *
+  ep 22/25 | loss 0.2837 | val_char 0.9567 | val_seq 0.7754 | 86.4s  *
+  ep 23/25 | loss 0.2740 | val_char 0.9567 | val_seq 0.7763 | 87.9s  *
+  ep 24/25 | loss 0.2782 | val_char 0.9562 | val_seq 0.7699 | 86.4s
+  ep 25/25 | loss 0.2779 | val_char 0.9568 | val_seq 0.7736 | 87.2s
+[A0] test exacto 76.47% | char 95.66% | train_seq 83.08% | 38.1 min
+  gap de generalizacion (val - train exacto): -5.4 puntos
+
+==============================================================================
+[A1] ConvNeXt-T (timm) | 160x480 | convnext_t | lstm 256x2 | ep=20 | batch=8 | lr=0.0002/2e-05 | init=imagenet:all | ~45 min
+==============================================================================
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+WARNING:huggingface_hub.utils._http:Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+model.safetensors: reconstructing file: 100%
+  114MB /  114MB, 10.9MB/s  
+model.safetensors: downloading bytes: 
+  109MB, 10.3MB/s  
+  [timm] convnext_tiny: 4 niveles | usando nivel 2 (stride 16, 384 canales)
+  ep 01/20 | loss 3.3827 | val_char 0.1689 | val_seq 0.0000 | 132.8s  *
+  ep 02/20 | loss 0.7725 | val_char 0.9607 | val_seq 0.7935 | 121.5s  *
+  ep 03/20 | loss 0.2555 | val_char 0.9697 | val_seq 0.8406 | 120.9s  *
+  ep 04/20 | loss 0.2173 | val_char 0.9734 | val_seq 0.8632 | 121.9s  *
+  ep 05/20 | loss 0.1985 | val_char 0.9709 | val_seq 0.8469 | 121.3s
+  ep 06/20 | loss 0.1777 | val_char 0.9725 | val_seq 0.8596 | 121.2s
+  ep 07/20 | loss 0.1691 | val_char 0.9733 | val_seq 0.8605 | 121.6s
+  ep 08/20 | loss 0.1581 | val_char 0.9724 | val_seq 0.8560 | 121.6s
+  ep 09/20 | loss 0.1423 | val_char 0.9727 | val_seq 0.8587 | 121.6s
+  ep 10/20 | loss 0.1316 | val_char 0.9736 | val_seq 0.8614 | 122.6s
+  Early stopping en epoca 10.
+[A1] test exacto 86.97% | char 97.66% | train_seq 87.83% | 20.5 min
+  gap de generalizacion (val - train exacto): -1.5 puntos
+
+==============================================================================
+[G2] Cabeza Transformer | 160x480 | resnet18 | transformer 256x2 | ep=15 | batch=16 | lr=0.00015/1e-05 | init=F1:backbone | ~25 min
+==============================================================================
+Downloading: "https://download.pytorch.org/models/resnet18-f37072fd.pth" to /root/.cache/torch/hub/checkpoints/resnet18-f37072fd.pth
+100%|██████████| 44.7M/44.7M [00:00<00:00, 175MB/s]
+  init backbone desde /content/captcha_project/runs/F1/best.pt | faltantes=42 inesperados=0
+  ep 01/15 | loss 1.7086 | val_char 0.9589 | val_seq 0.7926 | 86.1s  *
+  ep 02/15 | loss 0.2331 | val_char 0.9669 | val_seq 0.8270 | 87.4s  *
+  ep 03/15 | loss 0.1961 | val_char 0.9678 | val_seq 0.8297 | 86.5s  *
+  ep 04/15 | loss 0.1806 | val_char 0.9678 | val_seq 0.8324 | 86.2s  *
+  ep 05/15 | loss 0.1694 | val_char 0.9681 | val_seq 0.8333 | 86.3s  *
+  ep 06/15 | loss 0.1623 | val_char 0.9678 | val_seq 0.8306 | 87.0s
+  ep 07/15 | loss 0.1511 | val_char 0.9688 | val_seq 0.8379 | 86.5s  *
+  ep 08/15 | loss 0.1413 | val_char 0.9675 | val_seq 0.8279 | 86.4s
+  ep 09/15 | loss 0.1365 | val_char 0.9686 | val_seq 0.8351 | 89.0s
+  ep 10/15 | loss 0.1305 | val_char 0.9675 | val_seq 0.8288 | 88.0s
+  ep 11/15 | loss 0.1191 | val_char 0.9688 | val_seq 0.8370 | 86.9s
+  ep 12/15 | loss 0.1173 | val_char 0.9695 | val_seq 0.8388 | 91.9s  *
+  ep 13/15 | loss 0.1084 | val_char 0.9688 | val_seq 0.8351 | 90.5s
+  ep 14/15 | loss 0.1066 | val_char 0.9694 | val_seq 0.8397 | 88.4s  *
+  ep 15/15 | loss 0.1021 | val_char 0.9689 | val_seq 0.8351 | 88.3s
+[G2] test exacto 85.70% | char 97.36% | train_seq 92.00% | 21.9 min
+  gap de generalizacion (val - train exacto): -8.0 puntos
+
+==============================================================================
+[G1] ResNet34 160x480 | 160x480 | resnet34 | lstm 256x2 | ep=25 | batch=12 | lr=0.0003/3e-05 | init=imagenet:all | ~55 min
+==============================================================================
+Downloading: "https://download.pytorch.org/models/resnet34-b627a593.pth" to /root/.cache/torch/hub/checkpoints/resnet34-b627a593.pth
+100%|██████████| 83.3M/83.3M [00:00<00:00, 195MB/s]
+  ep 01/25 | loss 3.2847 | val_char 0.1926 | val_seq 0.0000 | 90.9s  *
+  ep 02/25 | loss 1.5769 | val_char 0.9123 | val_seq 0.5906 | 101.1s  *
+  ep 03/25 | loss 0.4410 | val_char 0.9482 | val_seq 0.7482 | 102.6s  *
+  ep 04/25 | loss 0.3117 | val_char 0.9534 | val_seq 0.7636 | 101.7s  *
+  ep 05/25 | loss 0.2624 | val_char 0.9574 | val_seq 0.7835 | 102.5s  *
+  ep 06/25 | loss 0.2344 | val_char 0.9674 | val_seq 0.8306 | 105.0s  *
+  ep 07/25 | loss 0.2137 | val_char 0.9663 | val_seq 0.8252 | 105.3s
+  ep 08/25 | loss 0.2034 | val_char 0.9686 | val_seq 0.8370 | 103.0s  *
+  ep 09/25 | loss 0.1869 | val_char 0.9678 | val_seq 0.8324 | 104.2s
+  ep 10/25 | loss 0.1756 | val_char 0.9698 | val_seq 0.8415 | 103.0s  *
+  ep 11/25 | loss 0.1614 | val_char 0.9694 | val_seq 0.8442 | 102.9s  *
+  ep 12/25 | loss 0.1551 | val_char 0.9684 | val_seq 0.8342 | 104.2s
+  ep 13/25 | loss 0.1423 | val_char 0.9695 | val_seq 0.8424 | 103.7s
+  ep 14/25 | loss 0.1312 | val_char 0.9706 | val_seq 0.8460 | 104.9s  *
+  ep 15/25 | loss 0.1214 | val_char 0.9691 | val_seq 0.8361 | 103.4s
+  ep 16/25 | loss 0.1104 | val_char 0.9719 | val_seq 0.8542 | 103.8s  *
+  ep 17/25 | loss 0.1008 | val_char 0.9710 | val_seq 0.8469 | 102.6s
+  ep 18/25 | loss 0.0892 | val_char 0.9715 | val_seq 0.8496 | 104.5s
+  ep 19/25 | loss 0.0819 | val_char 0.9715 | val_seq 0.8514 | 105.4s
+  ep 20/25 | loss 0.0736 | val_char 0.9713 | val_seq 0.8487 | 105.3s
+  ep 21/25 | loss 0.0691 | val_char 0.9707 | val_seq 0.8469 | 104.2s
+  ep 22/25 | loss 0.0622 | val_char 0.9715 | val_seq 0.8514 | 102.2s
+  ep 23/25 | loss 0.0573 | val_char 0.9712 | val_seq 0.8478 | 103.4s
+  ep 24/25 | loss 0.0587 | val_char 0.9716 | val_seq 0.8505 | 103.3s
+  Early stopping en epoca 24.
+[G1] test exacto 86.52% | char 97.50% | train_seq 92.75% | 41.3 min
+  gap de generalizacion (val - train exacto): -7.3 puntos
+
+==============================================================================
+[G5] FT + wave aug | 160x480 | resnet18 | lstm 256x2 | ep=12 | batch=16 | lr=0.00015/1e-05 | init=F1:all | ~25 min
+==============================================================================
+  init all desde /content/captcha_project/runs/F1/best.pt | faltantes=0 inesperados=0
+  ep 01/12 | loss 0.1420 | val_char 0.9662 | val_seq 0.8261 | 106.9s  *
+  ep 02/12 | loss 0.1329 | val_char 0.9636 | val_seq 0.8071 | 106.5s
+  ep 03/12 | loss 0.1330 | val_char 0.9674 | val_seq 0.8315 | 105.9s  *
+  ep 04/12 | loss 0.1263 | val_char 0.9632 | val_seq 0.8098 | 107.4s
+  ep 05/12 | loss 0.1132 | val_char 0.9657 | val_seq 0.8216 | 106.7s
+  ep 06/12 | loss 0.1075 | val_char 0.9665 | val_seq 0.8243 | 108.3s
+  ep 07/12 | loss 0.0981 | val_char 0.9656 | val_seq 0.8216 | 109.9s
+  ep 08/12 | loss 0.0915 | val_char 0.9663 | val_seq 0.8216 | 109.5s
+  ep 09/12 | loss 0.0823 | val_char 0.9653 | val_seq 0.8197 | 107.9s
+  Early stopping en epoca 9.
+[G5] test exacto 83.17% | char 96.88% | train_seq 91.17% | 16.1 min
+  gap de generalizacion (val - train exacto): -8.0 puntos
+
+==============================================================================
+[G3] FT 192x576 | 192x576 | resnet18 | lstm 256x2 | ep=12 | batch=10 | lr=0.00015/1e-05 | init=F1:all | ~25 min
+==============================================================================
+  init all desde /content/captcha_project/runs/F1/best.pt | faltantes=0 inesperados=0
+  ep 01/12 | loss 0.1723 | val_char 0.9665 | val_seq 0.8297 | 122.3s  *
+  ep 02/12 | loss 0.1542 | val_char 0.9665 | val_seq 0.8261 | 119.4s
+  ep 03/12 | loss 0.1454 | val_char 0.9675 | val_seq 0.8315 | 121.1s  *
+  ep 04/12 | loss 0.1329 | val_char 0.9656 | val_seq 0.8216 | 120.7s
+  ep 05/12 | loss 0.1233 | val_char 0.9678 | val_seq 0.8324 | 118.4s  *
+  ep 06/12 | loss 0.1088 | val_char 0.9678 | val_seq 0.8324 | 119.7s
+  ep 07/12 | loss 0.0960 | val_char 0.9691 | val_seq 0.8388 | 120.5s  *
+  ep 08/12 | loss 0.0864 | val_char 0.9692 | val_seq 0.8415 | 118.3s  *
+  ep 09/12 | loss 0.0748 | val_char 0.9686 | val_seq 0.8361 | 119.8s

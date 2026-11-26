@@ -1,0 +1,8 @@
+exp,name,backbone,resolucion,geo_aug,color_aug,gris,autocontraste,label_smoothing,tta,epochs,best_val_seq,test_char,test_seq,test_seq_no_tta,minutos,params_M,quick
+E0,Baseline,resnet18,64x192,False,False,False,False,0.0,"(1.0,)",15,0.0806,0.6821,0.0851,0.0851,3.47,14.5,False
+E1,Aumento geometrico,resnet18,64x192,True,False,False,False,0.0,"(1.0,)",15,0.0924,0.7131,0.1086,0.1086,5.1,14.5,False
+E2,Aumento de color,resnet18,64x192,True,True,False,False,0.0,"(1.0,)",15,0.0226,0.5873,0.0181,0.0181,8.04,14.5,False
+E3,Normalizacion de color,resnet18,64x192,True,True,True,True,0.0,"(1.0,)",5,0.0,0.1716,0.0,0.0,2.35,14.5,False
+E4,Reescalado 96x288,resnet18,96x288,True,True,True,True,0.0,"(1.0,)",15,0.2518,0.8173,0.2697,0.2697,9.71,14.5,False
+E5,Label smoothing + TTA,resnet18,96x288,True,True,True,True,0.1,"(0.95, 1.0, 1.05)",15,0.2283,0.8065,0.238,0.2407,9.97,14.5,False
+E6,ResNet34 + LR discriminativo,resnet34,96x288,True,True,True,True,0.1,"(0.95, 1.0, 1.05)",18,0.0761,0.6979,0.0778,0.0724,12.57,24.6,False
